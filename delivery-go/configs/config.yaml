@@ -1,0 +1,26 @@
+server:
+  http:
+    addr: 0.0.0.0:8000
+    timeout: 1s
+  grpc:
+    addr: 0.0.0.0:9000
+    timeout: 1s
+data:
+  database:
+    driver: mysql
+    source: root:root@tcp(127.0.0.1:3306)/sky_take_out?parseTime=True&loc=Local
+    max_idle_conns: 10
+    max_open_conns: 100
+  redis:
+    addr: 127.0.0.1:6379
+    read_timeout: 0.2s
+    write_timeout: 0.2s
+    password: ""
+    db: 0
+auth:
+  jwt_secret: "your-secret-key"
+  jwt_ttl: 7200s
+wechat:
+  app_id: "your-app-id"
+  app_secret: "your-app-secret"
+
