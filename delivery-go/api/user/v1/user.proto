@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package api.user.v1;
+
+option go_package = "delivery-go/api/user/v1;v1";
+option java_multiple_files = true;
+option java_package = "api.user.v1";
+
+import "google/api/annotations.proto";
+
+service User {
+  // 微信登录
+  rpc WxLogin (WxLoginRequest) returns (WxLoginReply) {
+    option (google.api.http) = {
+      post: "/api/user/user/login"
+      body: "*"
+    };
+  }
+
+  // 获取用户信息
+  rpc GetUserInfo (GetUserInfoRequest) returns (GetUserInfoReply) {
+    option (google.api.http) = {
+      get: "/api/user/user/info"
+    };
+  }
+}
+
+// 微信登录请求
+message WxLoginRequest {
+  string code = 1;
+}
+
+// 微信登录响应
+message WxLoginReply {
+  int64 id = 1;
+  string openid = 2;
+  string token = 3;
+}
+
+// 获取用户信息请求
+message GetUserInfoRequest {
+}
+
+// 获取用户信息响应
+message GetUserInfoReply {
+  int64 id = 1;
+  string openid = 2;
+  string name = 3;
+  string phone = 4;
+  string sex = 5;
+  string avatar = 6;
+}
